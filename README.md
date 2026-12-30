@@ -6,7 +6,7 @@ My practice work on LLMs and retrieval-augmented generation (RAG).
 Ask questions about a PDF from the terminal or a web page.
 
 - `rag.py`: splits the PDF into chunks, stores Gemini embeddings in Chroma, and answers from the closest chunks. It tries Rapid Router first, then Gemini, then Groq.
-- `app.py`: Gradio web screen. Each question is answered on its own, with no chat memory yet.
+- `app.py`: Gradio web screen with chat memory. A follow-up is rewritten into a complete question before the search.
 
 ### Run it (Windows PowerShell)
 ```powershell
