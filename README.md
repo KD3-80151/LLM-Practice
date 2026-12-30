@@ -32,3 +32,16 @@ python app.py        # web screen at http://127.0.0.1:7860
 
 ## Notebooks
 `LlmPractice.ipynb` and `Copy_of_LLMPractice.ipynb` are the earlier Colab experiments.
+
+## Voice input (TinyASR)
+`voice_app.py` records a question, turns it into text with [TinyASR](https://github.com/dkaraush/tinyasr) and asks the PDF. `asr.py` calls the library through `ctypes`.
+
+TinyASR is not included in this repo. To set it up you need [Rust](https://rustup.rs) (on Windows without Visual Studio, pick the `x86_64-pc-windows-gnu` toolchain):
+```powershell
+git clone https://github.com/dkaraush/tinyasr
+cd tinyasr
+cargo rustc --release --features c-api --lib --crate-type cdylib
+cd ..
+python -c "import gzip, os; os.makedirs('asr_models', exist_ok=True); [open('asr_models/'+m, 'wb').write(gzip.open('tinyasr/models/'+m+'.gz').read()) for m in ('en-es-it-pt.tzf', 'hi-mr-ur.tzf', 'silero_vad.onnx')]"
+python voice_app.py
+```
